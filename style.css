@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Yeni: Kartın dışındaki animasyonlu border efekti için */
+.card-wrapper {
+  padding: 5px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, 
+    #00ff00, #00ffff, #ff00ff, #ff4500, #1e90ff, #32cd32, #ff69b4, #00ced1, #ba55d3, #7fff00);
+  background-size: 300% 300%;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.card-wrapper:hover {
+  animation: borderAnim 4s linear infinite;
+  transform: perspective(1000px) rotateX(4deg) rotateY(4deg);
+}
+
+.card {
+  background-color: #1c1c1c;
+  width: 360px;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+  position: relative;
+}
+
+/* Kartın içeriği */
+.card img {
+  width: 100%;
+  height: 65%;
+  object-fit: cover;
+  border-bottom: 2px solid #333;
+}
+
+.info {
+  padding: 1.2rem;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  color: #00ffff;
+  font-size: 1.4rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Border animasyonu */
+@keyframes borderAnim {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+    height: auto;
+  }
+
+  .card img {
+    height: 300px;
+  }
+}
